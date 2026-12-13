@@ -1,0 +1,17 @@
+[Unit]
+Description=HP ordinary DNS cache (loopback only)
+After=network.target
+Before=hp-vpn-central-dns.service
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/dev/null --pid-file= --bind-interfaces --listen-address=127.0.0.1 --port=19554 --no-hosts --no-resolv --no-poll --server=GW_ROUTER --cache-size=4096 --max-cache-ttl=300 --max-ttl=60 --no-negcache --local-ttl=0
+Restart=on-failure
+RestartSec=3
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+[Install]
+WantedBy=multi-user.target

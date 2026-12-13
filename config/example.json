@@ -1,0 +1,11 @@
+{
+  "hostname": "edge-lab",
+  "interface": "eno1",
+  "address": "192.168.50.2",
+  "router": "192.168.50.1",
+  "first": 100,
+  "last": 199,
+  "tv": null,
+  "udp_buffers": true
+}
+

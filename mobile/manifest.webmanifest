@@ -1,0 +1,1 @@
+{"id": "/", "name": "HP Gateway Mobile", "short_name": "HP Gateway", "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#161b21", "theme_color": "#161b21", "icons": [{"src": "/icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}]}

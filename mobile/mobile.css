@@ -1,0 +1,516 @@
+/* Mobile app: compact safe-area layout, secure keypad, responsive lists. */
+body[data-client=mobile]{background:#151a20;color:#edf1f3;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent;overflow-x:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body[data-client=mobile] [hidden]{display:none!important}
+body[data-client=mobile] .shell{display:block;min-width:0;max-width:100%}
+body[data-client=mobile] .sidebar{position:static;padding:0;height:0;min-height:0;border:0;background:none;overflow:visible}
+body[data-client=mobile] .sidebar>.logo,body[data-client=mobile] .host{display:none}
+body[data-client=mobile] .sidebar nav{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 8px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #333c45;background:#1b222aed;backdrop-filter:blur(18px);overflow:visible}
+body[data-client=mobile] .sidebar nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:52px;gap:4px;padding:5px 2px;font-size:10px;font-weight:600;border:0;border-radius:11px;text-align:center;white-space:nowrap}
+body[data-client=mobile] .sidebar nav button span{display:block;width:auto;flex:none;max-width:100%}
+body[data-client=mobile] .sidebar nav button .icon{width:22px;height:22px}
+body[data-client=mobile] .sidebar nav button.chosen{color:#b7f4d8;background:#29453c;padding:5px 2px}
+body[data-client=mobile] main{width:100%;max-width:580px;min-width:0;padding:13px 12px calc(78px + env(safe-area-inset-bottom));margin:0 auto}
+body[data-client=mobile] .top{gap:8px;margin:0 0 14px;min-height:48px;align-items:center;justify-content:space-between}
+body[data-client=mobile] .top>div:first-child{min-width:0;flex:1}
+body[data-client=mobile] .top h1{font-size:24px;line-height:1.13;letter-spacing:-.55px;overflow-wrap:anywhere}
+body[data-client=mobile] .eyebrow{font-size:10px;letter-spacing:1.4px;margin-bottom:3px}
+body[data-client=mobile] .header-actions{gap:5px;flex:none;flex-wrap:nowrap}
+body[data-client=mobile] .header-actions .pill{font-size:10px;padding:6px 7px;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+body[data-client=mobile] .header-actions .ghost{min-width:39px;min-height:39px;padding:8px}
+body[data-client=mobile] .header-actions .ghost span{display:none}
+body[data-client=mobile] .view,body[data-client=mobile] .card,body[data-client=mobile] .cols,body[data-client=mobile] .overview-grid,body[data-client=mobile] .quick-content,body[data-client=mobile] .rows{min-width:0;max-width:100%}
+body[data-client=mobile] .card{padding:14px;border-radius:15px;margin:0 0 11px}
+body[data-client=mobile] .view p,body[data-client=mobile] .view small,body[data-client=mobile] .view strong,body[data-client=mobile] .view h2,body[data-client=mobile] .view h3,body[data-client=mobile] .view h4{overflow-wrap:anywhere}
+body[data-client=mobile] .card h3{font-size:16px;line-height:1.25}
+body[data-client=mobile] .card p.muted,body[data-client=mobile] .view>p.muted{font-size:12px;line-height:1.45;margin:7px 0}
+body[data-client=mobile] .section-head{gap:8px;margin-bottom:9px;align-items:center}
+body[data-client=mobile] .section-head>div:first-child{flex:1;min-width:0}
+body[data-client=mobile] .section-head>button{max-width:100%;font-size:12px;padding:8px 10px}
+body[data-client=mobile] .section-head>input{width:100%;max-width:100%}
+body[data-client=mobile] .overview-quicks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+body[data-client=mobile] .quick-card{min-height:94px;padding:11px;gap:8px;flex-wrap:nowrap;align-items:flex-start;margin:0}
+body[data-client=mobile] .quick-icon{width:33px;height:33px;flex:none;border-radius:10px}
+body[data-client=mobile] .quick-icon .icon{width:21px;height:21px}
+body[data-client=mobile] .quick-content{flex:1 1 0;gap:4px}
+body[data-client=mobile] .quick-content h3{font-size:13px}
+body[data-client=mobile] .quick-content h2{font-size:19px;font-variant-numeric:tabular-nums}
+body[data-client=mobile] .quick-content small{font-size:10px;line-height:1.3}
+body[data-client=mobile] .quick-content .mode-tag{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+body[data-client=mobile] .quick-card .chevron-button{padding:0;min-height:28px;min-width:16px;flex:none}
+body[data-client=mobile] .quick-card .chevron-button .icon{width:15px;height:15px}
+body[data-client=mobile] .quick-vpn{grid-column:span 2;min-height:83px;align-items:center}
+body[data-client=mobile] .quick-vpn .quick-content h2{font-size:17px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+body[data-client=mobile] .quick-vpn .quick-sub{display:none}
+body[data-client=mobile] .quick-vpn .outline-action{min-width:36px;min-height:38px;flex:none;padding:7px;margin:0}
+body[data-client=mobile] .quick-vpn .outline-action span{display:none}
+body[data-client=mobile] .overview-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+body[data-client=mobile] .overview-grid>.card{margin:0;min-height:0}
+body[data-client=mobile] .overview-topology{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1.1fr);min-height:0;gap:0;padding:5px 0 2px}
+body[data-client=mobile] .topology-step{gap:6px;min-width:0}
+body[data-client=mobile] .topology-step strong{font-size:11px;white-space:normal;line-height:1.2}
+body[data-client=mobile] .topology-icon,body[data-client=mobile] .gateway-step .topology-icon{width:39px;height:39px}
+body[data-client=mobile] .topology-icon .icon,body[data-client=mobile] .gateway-step .topology-icon .icon{width:24px;height:24px}
+body[data-client=mobile] .gateway-step{min-height:0;padding:7px 3px}
+body[data-client=mobile] .topology-branch{display:none}
+body[data-client=mobile] .topology-routes{grid-column:1/-1;height:auto;flex-direction:row;justify-content:center;gap:8px;margin-top:11px}
+body[data-client=mobile] .topology-line{transform:translateY(-8px)}
+body[data-client=mobile] .route-tag{padding:5px 12px}
+body[data-client=mobile] .overview-device-row{grid-template-columns:minmax(0,1fr) auto;gap:3px 7px;padding:9px 0}
+body[data-client=mobile] .overview-device-row .device-name-cell strong{white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:13px}
+body[data-client=mobile] .overview-device-row .device-ip{grid-column:1;grid-row:2;padding-left:24px}
+body[data-client=mobile] .overview-device-row .badge{grid-column:2;grid-row:1/span 2;font-size:10px}
+body[data-client=mobile] .traffic-chart{height:153px}
+body[data-client=mobile] .graph-card .section-head{gap:5px}
+body[data-client=mobile] .segments{gap:1px;flex:none}
+body[data-client=mobile] .segments button{font-size:11px;padding:7px}
+body[data-client=mobile] .chart-footer{gap:8px;font-size:11px;flex-wrap:wrap}
+body[data-client=mobile] .chart-footer>.muted{font-size:10px}
+body[data-client=mobile] .update-item{padding:9px 0;gap:8px}
+body[data-client=mobile] .update-item>div{min-width:0}
+body[data-client=mobile] .update-item strong{font-size:13px}
+body[data-client=mobile] .update-item small{font-size:11px}
+body[data-client=mobile] .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 10px}
+body[data-client=mobile] .cols>.card{margin:0}
+body[data-client=mobile] .stats,body[data-client=mobile] .monitoring-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 11px}
+body[data-client=mobile] .stats>.card{margin:0;min-height:96px;padding:12px}
+body[data-client=mobile] .stats h2,body[data-client=mobile] .monitoring-stats h2{font-size:17px;line-height:1.3}
+body[data-client=mobile] .stats p{font-size:12px}
+body[data-client=mobile] .metric-label{font-size:11px;line-height:1.2;gap:5px}
+body[data-client=mobile] .monitoring-stats .metric-label .icon{width:17px;height:17px;flex:none}
+body[data-client=mobile] .monitor-header h2{font-size:19px}
+body[data-client=mobile] .monitor-header .muted{font-size:11px}
+body[data-client=mobile] .service-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body[data-client=mobile] .service-mini{min-width:0;overflow-wrap:anywhere;padding:9px;font-size:11px}
+body[data-client=mobile] .row{gap:8px;padding:10px 0;min-width:0;flex-wrap:wrap;font-size:13px}
+body[data-client=mobile] .row>span:first-child,body[data-client=mobile] .row>div:first-child{min-width:0;flex:1 1 100px;overflow-wrap:anywhere}
+body[data-client=mobile] .row strong,body[data-client=mobile] .row b{max-width:100%;min-width:0;font-size:12px;overflow-wrap:anywhere}
+body[data-client=mobile] .row .badge{white-space:normal;text-align:center}
+body[data-client=mobile] .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+body[data-client=mobile] .toolbar input:not([type=checkbox]),body[data-client=mobile] .toolbar select{flex:1 1 100%;width:100%;min-width:0}
+body[data-client=mobile] input:not([type=checkbox]),body[data-client=mobile] select{font-size:16px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:11px 10px}
+body[data-client=mobile] .checkbox{font-size:12px;min-width:0;flex:1;align-items:center}
+body[data-client=mobile] .checkbox input{flex:none;width:18px;height:18px}
+body[data-client=mobile] .inline-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+body[data-client=mobile] .inline-form button{max-width:100%;padding:10px;font-size:13px}
+body[data-client=mobile] .actions{gap:7px;flex-wrap:wrap}
+body[data-client=mobile] .actions button{flex:1 1 auto;min-width:0;white-space:normal;font-size:12px;padding:10px}
+body[data-client=mobile] .option{gap:10px;padding:13px 10px;min-width:0}
+body[data-client=mobile] .option>div{min-width:0;overflow-wrap:anywhere}
+body[data-client=mobile] .option strong{font-size:13px}
+body[data-client=mobile] .option small{font-size:11px;line-height:1.3}
+body[data-client=mobile] .domain-chip{max-width:100%;min-width:0;gap:4px;padding:5px 7px;font-size:12px}
+body[data-client=mobile] .domain-chip span{overflow-wrap:anywhere;min-width:0}
+body[data-client=mobile] .chip{max-width:100%;overflow-wrap:anywhere;font-size:11px}
+body[data-client=mobile] .domain-chip button{flex:none;min-height:32px;min-width:29px}
+body[data-client=mobile] .mobile-disclosure>summary,body[data-client=mobile] .schedule-disclosure>summary,body[data-client=mobile] .group>summary{cursor:pointer;font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere;padding:5px 0}
+body[data-client=mobile] .group{padding:9px 0;border-bottom:1px solid #343c44}
+body[data-client=mobile] .group .chips{margin-top:9px}
+body[data-client=mobile] .schedule-disclosure[open]>summary{margin-bottom:12px}
+body[data-client=mobile] .schedule-disclosure>.cols{margin:0}
+body[data-client=mobile] .history-collapsed>.row:nth-child(n+9){display:none}
+body[data-client=mobile] .stretch-button{width:100%;margin-top:8px}
+body[data-client=mobile] .job pre,body[data-client=mobile] pre{max-width:100%;max-height:155px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
+body[data-client=mobile] .notice{right:10px;left:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-width:none;font-size:12px;padding:11px}
+/* Tables become compact mobile lists, with every column retained. */
+body[data-client=mobile] .device-layout{display:block;min-width:0}
+body[data-client=mobile] .table-wrap{width:100%;min-width:0;max-width:100%;overflow:visible}
+body[data-client=mobile] #nodes table,body[data-client=mobile] #devices table,body[data-client=mobile] #nodes tbody,body[data-client=mobile] #devices tbody{display:block;width:100%;min-width:0}
+body[data-client=mobile] #nodes thead,body[data-client=mobile] #devices thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body[data-client=mobile] #nodes-list tr,body[data-client=mobile] #device-list tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:0 0 8px;padding:11px 10px;border:1px solid #343d47;border-radius:12px;background:#202730;min-width:0}
+body[data-client=mobile] #nodes-list tr.active-row,body[data-client=mobile] #device-list tr.selected-device{background:#253e36;border-color:#467d66}
+body[data-client=mobile] #nodes-list td,body[data-client=mobile] #device-list td{display:block;min-width:0;width:auto;max-width:100%;padding:0;border:0;font-size:12px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] #nodes-list td:first-child{grid-column:1/-1;display:grid;grid-template-columns:29px minmax(0,1fr);gap:2px 8px;align-items:center}
+body[data-client=mobile] #nodes-list td:first-child .favorite-btn{grid-row:1/span 2;margin:0;width:29px;height:33px;padding:4px;min-height:33px}
+body[data-client=mobile] #nodes-list td:first-child .name{grid-column:2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+body[data-client=mobile] #nodes-list td:first-child small{grid-column:2;font-size:10px}
+body[data-client=mobile] #nodes-list td:nth-child(2){grid-column:1;align-self:center}
+body[data-client=mobile] #nodes-list td:nth-child(3){grid-column:2;text-align:right}
+body[data-client=mobile] #nodes-list td:nth-child(3)::before{content:"HTTPS · ";font-size:10px;color:#a0aab5}
+body[data-client=mobile] #nodes-list td:nth-child(3) small{font-size:10px}
+body[data-client=mobile] #nodes-list td:nth-child(4){grid-column:1/-1;display:flex;gap:6px;justify-content:stretch;min-width:0}
+body[data-client=mobile] #nodes-list td:nth-child(4):empty{display:none}
+body[data-client=mobile] #nodes-list td:nth-child(4) button{flex:1;min-height:39px;margin:0;font-size:12px;padding:8px}
+body[data-client=mobile] #device-list td:first-child{grid-column:1;grid-row:1}
+body[data-client=mobile] #device-list td:first-child .device-name-cell{min-width:0;align-items:flex-start}
+body[data-client=mobile] #device-list td:first-child .device-name-cell span{font-weight:650;font-size:14px;min-width:0;overflow-wrap:anywhere}
+body[data-client=mobile] #device-list td:nth-child(2){grid-column:1/-1;grid-row:2;color:#aab6c3}
+body[data-client=mobile] #device-list td:nth-child(2) small{display:inline-block;margin-left:9px;font-size:10px;overflow-wrap:anywhere}
+body[data-client=mobile] #device-list td:nth-child(3){grid-column:1;grid-row:3}
+body[data-client=mobile] #device-list td:nth-child(3)::before{content:"Активность";display:block;color:#9eabb8;font-size:10px}
+body[data-client=mobile] #device-list td:nth-child(4){grid-column:2;grid-row:3;text-align:right}
+body[data-client=mobile] #device-list td:nth-child(4)::before{content:"Трафик · 24 ч";display:block;color:#9eabb8;font-size:10px}
+body[data-client=mobile] #device-list td:nth-child(5){grid-row:1;grid-column:2;text-align:right}
+body[data-client=mobile] #nodes-list td[colspan],body[data-client=mobile] #device-list td[colspan]{grid-column:1/-1;grid-row:auto;display:block}
+body[data-client=mobile] #nodes-list .badge,body[data-client=mobile] #device-list .badge{white-space:normal;max-width:100%;font-size:10px;padding:4px 7px}
+/* Bottom sheets: additional tabs and selected device detail. */
+body[data-client=mobile] dialog.mobile-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:580px;max-height:calc(88dvh - env(safe-area-inset-top));border:1px solid #3b4750;border-bottom:0;border-radius:24px 24px 0 0;padding:9px 16px calc(18px + env(safe-area-inset-bottom));background:#20272f;color:#edf1f3;overflow:auto;overscroll-behavior:contain}
+body[data-client=mobile] dialog::backdrop{background:#080c12a8;backdrop-filter:blur(3px)}
+body[data-client=mobile] .sheet-grip{width:39px;height:4px;border-radius:10px;background:#58636e;margin:0 auto 14px}
+body[data-client=mobile] .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+body[data-client=mobile] .sheet-head h2{margin:0;font-size:20px}
+body[data-client=mobile] .sheet-close{display:grid;place-items:center;width:34px;height:34px;min-height:34px;background:#303a43;border-radius:50%;padding:6px;color:#e2e9ef}
+body[data-client=mobile] .sheet-close .icon{width:18px;height:18px}
+body[data-client=mobile] .more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:17px}
+body[data-client=mobile] .more-grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:74px;gap:7px;background:#2a333d;color:#e4eaf0;padding:12px;text-align:left;font-size:13px;min-width:0;white-space:normal;line-height:1.3}
+body[data-client=mobile] .more-grid button .icon{width:22px;height:22px;color:#8bb7a6}
+body[data-client=mobile] .more-grid button.chosen{background:#2f4b40;color:#b8f8d7}
+body[data-client=mobile] .sidebar-foot{display:flex;gap:8px;padding:0;margin:0;flex-wrap:wrap}
+body[data-client=mobile] .sidebar-foot small{display:none}
+body[data-client=mobile] .sidebar-foot button{flex:1 1 100px;font-size:13px;min-height:43px}
+body[data-client=mobile] #device-detail-modal .device-detail{background:transparent;border:0;padding:2px 0 5px}
+body[data-client=mobile] #device-detail-modal .device-detail h3{font-size:21px;overflow-wrap:anywhere}
+body[data-client=mobile] #confirm{width:calc(100% - 26px);max-width:440px;padding:20px;border-radius:18px}
+body[data-client=mobile] #confirm p{font-size:14px;overflow-wrap:anywhere}
+/* App-style PIN screen: no system keyboard and a stable Face ID lower-right key. */
+body[data-client=mobile] .login{min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:grid;place-items:center;padding:12px 20px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 8%,#244238 0%,#151a20 43%)}
+body[data-client=mobile] .login-card{width:min(100%,348px);max-width:100%;min-width:0;padding:12px 10px 16px;background:transparent;border:0;border-radius:0;box-shadow:none;text-align:center;gap:6px}
+body[data-client=mobile] .login-card>.logo{justify-content:center;margin:0 auto 3px;width:57px;height:57px;background:#284337;border:1px solid #396151;border-radius:18px;display:flex;align-items:center}
+body[data-client=mobile] .login-card>.logo .brand-icon{width:34px;height:34px;color:#96eac1}
+body[data-client=mobile] .login-card>.logo span{display:none}
+body[data-client=mobile] .login-card .login-title{font-size:24px;letter-spacing:-.5px;line-height:1.2;margin:2px 0 0}
+body[data-client=mobile] .login-subtitle{font-size:12px;margin:0 0 11px;color:#b1bcc2}
+body[data-client=mobile] .mobile-auth-fields{display:grid;gap:9px;min-width:0}
+body[data-client=mobile] .mobile-auth-fields[hidden]{display:none!important}
+body[data-client=mobile] #device-pair{text-align:left;padding:15px;border:1px solid #35434a;border-radius:16px;background:#1d262d}
+body[data-client=mobile] #device-pair h3{font-size:17px;margin:0}
+body[data-client=mobile] #device-pair p{font-size:13px;line-height:1.45;margin:0}
+body[data-client=mobile] #device-pair label{margin:5px 0 0}
+body[data-client=mobile] .pair-code{font-family:ui-monospace,Consolas,monospace;font-size:16px!important;letter-spacing:0;text-align:left}
+body[data-client=mobile] .pin-heading h2{font-size:21px;margin:8px 0 3px;font-weight:650;letter-spacing:-.3px}
+body[data-client=mobile] .pin-heading p{font-size:12px;margin:0}
+body[data-client=mobile] .pin-dots{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 17px;min-height:18px}
+body[data-client=mobile] .pin-dot{width:13px;height:13px;border:1.5px solid #667b75;border-radius:50%;background:transparent;transition:background .13s,border-color .13s,transform .13s;flex:none}
+body[data-client=mobile] .pin-dot.filled{background:#85e8b6;border-color:#85e8b6;transform:scale(1.08)}
+body[data-client=mobile] .pin-dots.pin-error .pin-dot{border-color:#ee8e99}
+body[data-client=mobile] .pin-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:15px;row-gap:11px;justify-items:center;align-items:center;padding:1px 9px 0}
+body[data-client=mobile] .pin-key{display:flex;align-items:center;justify-content:center;width:72px;height:72px;max-width:100%;min-height:44px;margin:0;border:1px solid #36464a;background:#232d32;color:#edf6f1;border-radius:50%;font-size:29px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .12s,transform .12s}
+body[data-client=mobile] .pin-key:active:not(:disabled){background:#355347;transform:scale(.94)}
+body[data-client=mobile] .pin-key.key-function{background:transparent;border-color:transparent;color:#9adaaf}
+body[data-client=mobile] .pin-key.key-function .icon{width:28px;height:28px}
+body[data-client=mobile] .pin-key.face-key{flex-direction:column;gap:5px}
+body[data-client=mobile] .pin-key.face-key small{font-size:10px;color:inherit;line-height:1}
+body[data-client=mobile] .pin-key:disabled{opacity:.35}
+body[data-client=mobile] .pin-hint{min-height:18px;margin:10px 0 0;font-size:12px;line-height:1.35}
+body[data-client=mobile] #login-error{min-height:19px;font-size:12px;line-height:1.35;color:#ffc0c5;margin:4px 0 0;overflow-wrap:anywhere}
+@media(max-width:365px){
+body[data-client=mobile] main{padding-left:9px;padding-right:9px}
+body[data-client=mobile] .top h1{font-size:21px}
+body[data-client=mobile] .header-actions .pill{font-size:9px;max-width:90px}
+body[data-client=mobile] .card{padding:11px}
+body[data-client=mobile] .quick-card{padding:9px;gap:5px}
+body[data-client=mobile] .quick-icon{width:28px;height:28px}
+body[data-client=mobile] .quick-icon .icon{width:18px;height:18px}
+body[data-client=mobile] .quick-content h3{font-size:12px}
+body[data-client=mobile] .quick-content h2{font-size:16px}
+body[data-client=mobile] .pin-key{width:62px;height:62px}
+body[data-client=mobile] .pin-keypad{column-gap:9px;row-gap:10px}
+}
+@media(max-height:660px){
+body[data-client=mobile] .login-card>.logo{width:45px;height:45px}
+body[data-client=mobile] .login-card>.logo .brand-icon{width:27px;height:27px}
+body[data-client=mobile] .login-card .login-title{font-size:22px}
+body[data-client=mobile] .login-subtitle{margin-bottom:4px}
+body[data-client=mobile] .pin-heading h2{font-size:19px;margin-top:2px}
+body[data-client=mobile] .pin-dots{margin:9px 0 11px}
+body[data-client=mobile] .pin-key{width:58px;height:58px;font-size:25px}
+body[data-client=mobile] .pin-keypad{row-gap:6px}
+body[data-client=mobile] .pin-hint{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){body[data-client=mobile] .pin-key,body[data-client=mobile] .pin-dot{transition:none}}
+
+body[data-client=mobile] #nodes-list td:first-child .name.expanded{display:block;-webkit-line-clamp:unset;overflow:visible}
+/* iOS PWA viewport: only the content area scrolls; keep chrome and width stable. */
+html.mobile-root{height:100%;width:100%;max-width:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-y}
+html.mobile-root body[data-client=mobile]{height:100%;height:100dvh;min-height:0;width:100%;max-width:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-y}
+body[data-client=mobile] .shell{height:100%;min-height:0;width:100%;overflow:hidden;position:relative}
+body[data-client=mobile] #mobile-main{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:76px;scroll-padding-bottom:76px}
+body[data-client=mobile] .login{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-items:safe center}
+html.mobile-root,body[data-client=mobile],body[data-client=mobile] *{scrollbar-width:none;-ms-overflow-style:none}
+html.mobile-root::-webkit-scrollbar,body[data-client=mobile]::-webkit-scrollbar,body[data-client=mobile] *::-webkit-scrollbar{display:none;width:0;height:0;background:transparent}
+/* Shared desktop flex rules otherwise make native checkboxes at least 180px wide. */
+body[data-client=mobile] .toolbar{width:100%;min-width:0;max-width:100%;align-items:stretch}
+body[data-client=mobile] .toolbar.node-toolbar{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:7px}
+body[data-client=mobile] #node-search{grid-column:1/-1;min-width:0;width:100%;max-width:100%}
+body[data-client=mobile] .toolbar .checkbox{display:flex;min-width:0;max-width:100%;align-items:center;gap:6px;flex:1 1 0;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] .toolbar .checkbox input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;flex:0 0 18px;width:18px;min-width:18px;max-width:18px;height:18px;margin:0;padding:0;box-sizing:border-box;accent-color:#47d9a3}
+body[data-client=mobile] .node-filter{padding:8px 7px;min-height:42px;border:1px solid #354049;border-radius:9px;background:#202730;line-height:1.25;font-size:11px;color:#d2dce5}
+body[data-client=mobile] .node-filter span{min-width:0;flex:1 1 0;overflow-wrap:anywhere}
+body[data-client=mobile] .node-filter:has(input:checked){border-color:#3b7962;background:#253e36;color:#b6efd4}
+body[data-client=mobile] .header-actions{flex-direction:row;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+body[data-client=mobile] .header-actions .pill{max-width:92px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-client=mobile] .header-actions .ghost{flex:none;width:37px;height:37px;min-width:37px;min-height:37px;padding:7px}
+body[data-client=mobile] .sidebar nav{background:#1b222a;gap:3px;overflow:hidden;touch-action:pan-y}
+body[data-client=mobile] .sidebar nav button{width:100%;min-width:0;max-width:100%;flex:none;padding:5px 2px;min-height:47px;gap:4px;border-radius:11px}
+body[data-client=mobile] .sidebar nav button span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:10px;line-height:1.2}
+body[data-client=mobile] .view,body[data-client=mobile] .card{overflow-wrap:anywhere}
+body[data-client=mobile] .view :is(.section-head,.row,.actions,.inline-form,.options,.option,.stats,.chips,.pagination,.table-wrap){min-width:0;max-width:100%}
+body[data-client=mobile] .section-head>:is(div,h3,span){min-width:0;max-width:100%}
+body[data-client=mobile] .section-head>button{flex:0 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] .section-head>.badge{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+body[data-client=mobile] .section-head>h3{flex:1 1 140px}
+body[data-client=mobile] .row>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body[data-client=mobile] .inline-form{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+body[data-client=mobile] .inline-form button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] .option .radio{flex:none}
+body[data-client=mobile] .option>div{flex:1 1 0;min-width:0}
+body[data-client=mobile] .mode-tag{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] .quick-content small{overflow-wrap:anywhere}
+body[data-client=mobile] .pagination{justify-content:center;flex-wrap:nowrap}
+body[data-client=mobile] .pagination button{min-width:44px;min-height:42px}
+body[data-client=mobile] #nodes-list td:nth-child(4) button{flex:1 1 0}
+body[data-client=mobile] dialog.mobile-sheet{overscroll-behavior:contain;touch-action:pan-y}
+@media(max-width:365px){
+ body[data-client=mobile] .node-filter{padding:7px 5px;gap:5px;font-size:10px}
+ body[data-client=mobile] .toolbar .checkbox input[type=checkbox]{flex-basis:16px;width:16px;min-width:16px;max-width:16px;height:16px}
+ body[data-client=mobile] .header-actions .pill{max-width:75px}
+ body[data-client=mobile] .sidebar nav button span{font-size:9px}
+}
+/* Minimalist iPhone design (concept 3): constant bottom navigation, grouped rows. */
+html.mobile-root{background:#151a20}
+html.mobile-root body[data-client=mobile]{padding:env(safe-area-inset-top) 0 0}
+body[data-client=mobile] .shell{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+body[data-client=mobile] #mobile-main{order:1;flex:1 1 0;height:auto;min-height:0;max-width:580px;margin:0 auto;padding:9px 13px 11px;scroll-padding-bottom:11px}
+body[data-client=mobile] .sidebar{order:2;flex:0 0 auto;display:block;position:static;width:100%;height:auto;min-height:0;max-height:none;padding:0;margin:0;border:0;overflow:hidden;background:#181e24}
+body[data-client=mobile] .sidebar nav{position:static;inset:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:0;padding:4px 5px max(3px,env(safe-area-inset-bottom));border-top:1px solid #2e363e;background:#181e24;backdrop-filter:none}
+body[data-client=mobile] .sidebar nav button,body[data-client=mobile] .sidebar nav button.chosen{height:48px;min-height:48px;border-radius:7px;background:transparent;padding:4px 1px;gap:3px;color:#a8b3bf}
+body[data-client=mobile] .sidebar nav button .icon{height:22px;width:22px;stroke-width:1.65;color:inherit}
+body[data-client=mobile] .sidebar nav button span{font-size:10px;font-weight:500;color:inherit;line-height:1.15}
+body[data-client=mobile] .sidebar nav button.chosen{color:#74e4ac}
+body[data-client=mobile] .sidebar nav button.chosen span{font-weight:650}
+body[data-client=mobile] .sidebar nav button:active{background:#28332f}
+body[data-client=mobile] .login{padding-bottom:calc(17px + env(safe-area-inset-bottom))}
+body[data-client=mobile] .mobile-header{display:grid;grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:auto auto;align-items:center;gap:8px;min-height:0;margin:0 0 11px}
+body[data-client=mobile] .mobile-brand{color:#edf1f3;font-weight:620;font-size:21px;letter-spacing:-.65px;line-height:1.2;margin:0}
+body[data-client=mobile] .mobile-brand span{color:#65e0a6;font-weight:750}
+body[data-client=mobile] #app[data-page=overview] #title{display:none}
+body[data-client=mobile] #app:not([data-page=overview]) .mobile-header{grid-template-rows:auto;gap:8px;margin-bottom:12px}
+body[data-client=mobile] #app:not([data-page=overview]) .mobile-brand{font-size:13px;color:#acb7bf;margin-bottom:5px;letter-spacing:0}
+body[data-client=mobile] #app:not([data-page=overview]) .mobile-status{display:none}
+body[data-client=mobile] .mobile-header h1{font-size:23px;line-height:1.1;letter-spacing:-.55px}
+body[data-client=mobile] .mobile-refresh{display:grid;place-items:center;width:36px;height:36px;padding:7px;background:transparent;color:#d7e0e6;border:1px solid transparent;border-radius:10px}
+body[data-client=mobile] .mobile-refresh:active{background:#273038}
+body[data-client=mobile] .mobile-refresh .icon{width:21px;height:21px}
+body[data-client=mobile] .mobile-status{grid-column:1/-1;display:flex;align-items:center;gap:7px;width:100%;max-width:100%;min-height:40px;background:#222931;border:1px solid #2c353e;border-radius:12px;padding:8px 11px;text-align:left;color:#e5ebf0}
+body[data-client=mobile] .mobile-status #connected{display:flex;align-items:center;gap:7px;flex:1 1 0;min-width:0;background:none;color:#edf1f3;padding:0;font-size:13px;font-weight:650;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] .mobile-status #connected::before{content:"";width:8px;height:8px;flex:none;background:#81909e;border-radius:50%}
+body[data-client=mobile] .mobile-status #connected.good::before{background:#65e1a5}
+body[data-client=mobile] .mobile-status #connected.bad::before{background:#f38d95}
+body[data-client=mobile] .mobile-status #topology-health{max-width:52%;background:transparent;padding:0;color:#a6b2bf;font-size:11px;line-height:1.25;font-weight:500;text-align:right;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] .mobile-status #topology-health.bad{color:#f2a2a9}
+body[data-client=mobile] .row-chevron{width:13px;height:13px;color:#a5b1bd;flex:none;stroke-width:1.7}
+body[data-client=mobile] .mobile-overview{display:flex;flex-direction:column;gap:10px}
+body[data-client=mobile] .mobile-topology{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,.88fr) 20px minmax(64px,1.22fr);align-items:center;gap:0;padding:2px 3px 3px;min-height:68px}
+body[data-client=mobile] .flow-node{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;color:#dce6ef;text-align:center;line-height:1.15;font-size:11px;font-weight:550}
+body[data-client=mobile] .flow-node>span:last-child{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body[data-client=mobile] .flow-icon{display:grid;place-items:center;width:39px;max-width:100%;height:39px;color:#e1e9f0}
+body[data-client=mobile] .flow-icon .icon{width:28px;height:28px;stroke-width:1.55}
+body[data-client=mobile] .flow-hp .flow-icon{width:47px;border:1px solid #4dd7a0;border-radius:11px;background:#193c30;color:#84edb8}
+body[data-client=mobile] .flow-hp .flow-icon .icon{width:26px;height:26px}
+body[data-client=mobile] .flow-arrow{display:grid;place-items:center;color:#a1b0ba;transform:translateY(-9px)}
+body[data-client=mobile] .flow-arrow .icon{width:14px;height:14px;stroke-width:1.75}
+body[data-client=mobile] .flow-fork{width:100%;height:58px;transform:translateY(-9px);fill:none;stroke:#b3bfc7;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+body[data-client=mobile] .flow-routes{display:grid;gap:5px;min-width:0;transform:translateY(-9px)}
+body[data-client=mobile] .flow-route{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:27px;border-radius:9px;border:1px solid #408568;background:#183d30;color:#8df2bc;font-size:11px;font-weight:650;padding:3px 4px;white-space:nowrap}
+body[data-client=mobile] .flow-route.vpn{color:#a0c8ff;border-color:#416eaa;background:#1d344a}
+body[data-client=mobile] .flow-route .icon{width:15px;height:15px;stroke-width:1.75}
+/* Compact live chart, preserving 1/6/24-hour ranges and exact-value tooltips. */
+body[data-client=mobile] .mobile-overview .graph-card{margin:0;padding:9px 10px 8px;background:#1e252c;border-color:#2c353e;border-radius:13px;min-width:0}
+body[data-client=mobile] .mobile-overview .graph-card .section-head{margin:0;gap:5px;flex-wrap:nowrap}
+body[data-client=mobile] .mobile-overview .graph-card h3{font-size:15px;margin:0;line-height:1.2}
+body[data-client=mobile] .mobile-overview .chart-unit{font-size:10px;color:#9eacb9;line-height:1.3}
+body[data-client=mobile] .mobile-overview .segments{padding:2px;gap:2px;flex:none;border-radius:8px}
+body[data-client=mobile] .mobile-overview .segments button{padding:5px 8px;font-size:10px;min-width:29px;min-height:29px}
+body[data-client=mobile] .mobile-overview .chart-wrap{margin:4px 0 0}
+body[data-client=mobile] .mobile-overview .traffic-chart{height:128px;max-width:100%;width:100%}
+body[data-client=mobile] .mobile-overview .chart-footer{display:flex;flex-wrap:wrap;gap:6px;font-size:10px;line-height:1.2;padding-top:1px}
+body[data-client=mobile] .mobile-overview .chart-footer>span{min-width:0;overflow-wrap:anywhere}
+body[data-client=mobile] .mobile-overview .chart-footer .muted{margin-left:auto}
+body[data-client=mobile] .mobile-setting-group{background:#1e252c;border:1px solid #2c353e;border-radius:13px;padding:0 11px;min-width:0;max-width:100%;overflow:hidden}
+body[data-client=mobile] .mobile-setting-row{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:46px;padding:7px 0;border:0;border-radius:0;background:transparent;color:#edf1f3;text-align:left;font-weight:500;line-height:1.2}
+body[data-client=mobile] .mobile-setting-row+.mobile-setting-row{border-top:1px solid #323a42}
+body[data-client=mobile] .mobile-setting-row:active{background:#28323a}
+body[data-client=mobile] .mobile-setting-row .setting-icon{width:23px;height:23px;stroke-width:1.65;flex:none;color:#d9e3ea}
+body[data-client=mobile] .setting-label{display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-width:0;max-width:100%}
+body[data-client=mobile] .setting-label strong{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+body[data-client=mobile] .setting-label small{font-size:10px;line-height:1.25;color:#aab6c2;overflow-wrap:anywhere}
+body[data-client=mobile] .setting-value{font-size:11px;line-height:1.25;font-weight:550;flex:0 1 45%;max-width:45%;min-width:0;color:#e0e7ed;text-align:right;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+body[data-client=mobile] .overview-details>summary{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:8px 0;list-style:none;color:#afbbc6;font-size:12px;font-weight:550;cursor:pointer}
+body[data-client=mobile] .overview-details>summary::-webkit-details-marker{display:none}
+body[data-client=mobile] .overview-details[open]>summary .row-chevron{transform:rotate(90deg)}
+body[data-client=mobile] .overview-optional{padding:10px 0;border-top:1px solid #323a42}
+body[data-client=mobile] .overview-optional h3{font-size:13px;margin:0}
+body[data-client=mobile] #device-preview{margin-top:2px}
+body[data-client=mobile] .notice{bottom:calc(63px + env(safe-area-inset-bottom))}
+@media(max-width:365px){
+ body[data-client=mobile] #mobile-main{padding-left:10px;padding-right:10px}
+ body[data-client=mobile] .mobile-topology{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,.83fr) 17px minmax(60px,1.18fr);padding-left:1px;padding-right:1px}
+ body[data-client=mobile] .flow-node{font-size:10px}
+ body[data-client=mobile] .flow-arrow .icon{width:11px;height:11px}
+ body[data-client=mobile] .flow-route{font-size:10px;gap:3px}
+ body[data-client=mobile] .flow-route .icon{width:13px;height:13px}
+ body[data-client=mobile] .mobile-setting-row{gap:7px}
+ body[data-client=mobile] .setting-value{max-width:43%;flex-basis:43%;font-size:10px}
+ body[data-client=mobile] .sidebar nav button span{font-size:9px}
+}
+
+body[data-client=mobile] #domain-group-editor{width:min(calc(100% - 24px),400px);max-height:calc(100dvh - 24px);overflow:auto;padding:17px;border-radius:16px}
+body[data-client=mobile] #domain-group-editor h2{font-size:19px;line-height:1.2;margin:0 0 13px}
+body[data-client=mobile] #domain-group-editor .actions button{min-height:42px}
+body[data-client=mobile] .domain-group-actions button{min-height:42px}
+/* Compact Glass, based on the approved iPhone preview. */
+html.mobile-root{background:#10161b}
+body[data-client=mobile].glass-mobile {
+ --glass-surface:linear-gradient(128deg,#c0e0ff17,#b4c5ec0a 70%,#a690ef13),#1f2730a8;
+ --glass-soft:linear-gradient(125deg,#a8d1e512,#b3a5dc09 70%,#a7c7fd0d),#151d25aa;
+ --glass-line:#c1e3ff28;
+ --glass-mint:#73f5bf;
+ --glass-nav-bottom:max(3px,env(safe-area-inset-bottom));
+ --glass-nav-height:calc(51px + var(--glass-nav-bottom));
+ color:#f2f6f7;
+ background:radial-gradient(ellipse at 2% 63%,#123a31 0,transparent 39%),radial-gradient(ellipse at 89% 78%,#322246 0,transparent 35%),radial-gradient(ellipse at 93% 21%,#1e2b43 0,transparent 46%),#10161b;
+}
+/* iOS fits the standalone viewport between the status bar and home indicator. */
+@media(display-mode:standalone){
+ html.mobile-root body[data-client=mobile].glass-mobile{height:100%;padding-top:0}
+ body[data-client=mobile].glass-mobile{--glass-nav-bottom:3px}
+}
+body[data-client=mobile].glass-mobile .shell{background:transparent}
+body[data-client=mobile].glass-mobile #mobile-main{width:100%;max-width:580px;padding:0 12px 12px;scroll-padding-bottom:12px}
+body[data-client=mobile].glass-mobile .mobile-header{order:0;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;max-width:580px;width:100%;min-height:65px;margin:0 auto;padding:16px 12px 8px}
+body[data-client=mobile].glass-mobile .mobile-header>.mobile-heading{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+body[data-client=mobile].glass-mobile .mobile-heading h1{display:block!important;line-height:1.12;font-size:23px;margin:0;color:#f2f6f7;letter-spacing:-.55px;overflow-wrap:anywhere}
+body[data-client=mobile].glass-mobile #app[data-page=overview] #title{font-size:clamp(17px,5.4vw,23px);white-space:nowrap;letter-spacing:-.5px}
+body[data-client=mobile].glass-mobile #glass-header-icon{display:inline-flex;flex:none;color:var(--glass-mint);filter:drop-shadow(0 0 4px #65fcc141)}
+body[data-client=mobile].glass-mobile #glass-header-icon .icon{width:24px;height:24px}
+body[data-client=mobile].glass-mobile .mobile-header #connected{font-size:11px;max-width:90px;display:inline-flex;align-items:center;white-space:normal;gap:5px;margin:0;padding:0;background:none;color:#b1bfcb;line-height:1.25}
+body[data-client=mobile].glass-mobile .mobile-header #connected.good{color:#8bf4c9}
+body[data-client=mobile].glass-mobile .mobile-header #connected.bad{color:#f3a5ae}
+body[data-client=mobile].glass-mobile .mobile-header #connected::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 0 6px currentColor;flex:none}
+body[data-client=mobile].glass-mobile .mobile-header .icon-button{width:34px;height:34px;min-height:34px;padding:6px;border:0;background:transparent;color:#dce7f3;flex:none}
+body[data-client=mobile].glass-mobile .mobile-header #new-domain-group{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 9px;font-size:12px;color:#dcf7ee;border-color:#76dfb54d}
+body[data-client=mobile].glass-mobile .icon.tiny{width:15px;height:15px}
+body[data-client=mobile].glass-mobile :is(.card,.mobile-setting-group,.glass-node-row,.glass-domain-group,.glass-domain-menu){background:var(--glass-surface);border:1px solid var(--glass-line);border-radius:14px;box-shadow:inset 0 1px #effaff0a,0 5px 17px #03080e39;color:#edf4f8}
+body[data-client=mobile].glass-mobile .mobile-overview,body[data-client=mobile].glass-mobile .glass-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+body[data-client=mobile].glass-mobile .mobile-overview .graph-card{background:var(--glass-surface);border-color:var(--glass-line);padding:11px 11px 10px;border-radius:14px}
+body[data-client=mobile].glass-mobile .mobile-overview .chart-wrap{margin-top:5px}
+body[data-client=mobile].glass-mobile .mobile-overview .traffic-chart{height:178px}
+body[data-client=mobile].glass-mobile .mobile-overview .chart-footer{font-size:11px;gap:10px;margin-top:3px}
+body[data-client=mobile].glass-mobile .segments{display:inline-flex;align-items:center;gap:2px;max-width:100%;border-radius:99px;background:#93afcd14;border:1px solid #aab8f220;padding:2px;flex:none}
+body[data-client=mobile].glass-mobile .segments button{border:1px solid transparent;min-height:28px;padding:5px 9px;font-size:11px;background:transparent;border-radius:99px;box-shadow:none}
+body[data-client=mobile].glass-mobile .segments button.selected{color:#b3ffe2;background:#23594a99;border-color:#66f3b4;box-shadow:inset 0 0 9px #57ffd830,0 0 5px #5dfeb533}
+body[data-client=mobile].glass-mobile .glass-vpn-line{display:flex;align-items:center;gap:8px;min-height:49px;padding:7px 9px;font-size:14px}
+body[data-client=mobile].glass-mobile .glass-vpn-line>.icon{color:var(--glass-mint)}
+body[data-client=mobile].glass-mobile .glass-vpn-line .active-node-value{flex:1;min-width:0;text-align:right;font-size:12px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-client=mobile].glass-mobile .glass-vpn-line button{display:inline-flex;align-items:center;gap:3px;flex:none;min-height:33px;padding:5px 8px;font-size:11px}
+body[data-client=mobile].glass-mobile .glass-topology{padding:0 10px 8px;margin:0}
+body[data-client=mobile].glass-mobile .glass-topology>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:10px 0 7px;font-size:15px;font-weight:650;cursor:pointer}
+body[data-client=mobile].glass-mobile .glass-topology>summary::-webkit-details-marker{display:none}
+body[data-client=mobile].glass-mobile .glass-topology[open]>summary .icon{transform:rotate(180deg)}
+body[data-client=mobile].glass-mobile .glass-net{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,.7fr);align-items:center;gap:2px;text-align:center}
+body[data-client=mobile].glass-mobile .glass-net>div{display:grid;gap:4px;justify-items:center;min-width:0;font-size:11px}
+body[data-client=mobile].glass-mobile .glass-net .icon{width:25px;height:25px;color:#c5d4e5}
+body[data-client=mobile].glass-mobile .glass-net>div:not(:first-child) .icon{color:var(--glass-mint);filter:drop-shadow(0 0 5px #62f3bb5c)}
+body[data-client=mobile].glass-mobile .net-connector{height:2px;border-radius:5px;margin-top:-12px;background:linear-gradient(90deg,#468b79,#7ffbc7);box-shadow:0 0 7px #60f6b563}
+body[data-client=mobile].glass-mobile .glass-net-status{text-align:center;margin-top:5px}
+body[data-client=mobile].glass-mobile .glass-net-status .badge{font-size:10px;padding:3px 7px}
+body[data-client=mobile].glass-mobile .glass-shortcuts .glass-row{min-height:45px;padding:7px 0}
+body[data-client=mobile].glass-mobile .glass-shortcuts .setting-icon{color:var(--glass-mint);width:20px;height:20px}
+body[data-client=mobile].glass-mobile .glass-updated{margin:0;text-align:center;font-size:11px;min-height:1em}
+body[data-client=mobile].glass-mobile .glass-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:11px;color:#b9c9d4}
+body[data-client=mobile].glass-mobile .glass-stats strong{display:block;color:#f2f7fa;margin-top:3px}
+body[data-client=mobile].glass-mobile .glass-search{display:flex;align-items:center;gap:7px;padding:0 10px;border-radius:12px;background:var(--glass-soft);border:1px solid var(--glass-line);color:#bac9d8;min-width:0}
+body[data-client=mobile].glass-mobile .glass-search input{border:0;width:100%;min-width:0;outline:0;background:transparent;padding:0;min-height:42px;font-size:16px}
+body[data-client=mobile].glass-mobile .glass-search:focus-within{border-color:#72edb793;box-shadow:0 0 10px #63e4ab1e}
+body[data-client=mobile].glass-mobile .glass-search input::placeholder{color:#aebdcb;opacity:1}
+body[data-client=mobile].glass-mobile .glass-node-active{display:flex;width:100%;align-items:center;text-align:left;gap:9px;padding:10px;margin:0;min-height:54px}
+body[data-client=mobile].glass-mobile .glass-node-active>span{flex:1;min-width:0;overflow-wrap:anywhere}
+body[data-client=mobile].glass-mobile .glass-node-active strong,body[data-client=mobile].glass-mobile .glass-node-copy strong{display:block;font-size:14px;line-height:1.2}
+body[data-client=mobile].glass-mobile .glass-node-active small,body[data-client=mobile].glass-mobile .glass-node-copy small{display:block;line-height:1.2;font-size:11px;color:#aebdcb;margin-top:3px}
+body[data-client=mobile].glass-mobile .glass-status-dot{width:11px;height:11px;border-radius:50%;flex:none;background:#73f5bf;box-shadow:0 0 12px #63ffad72}
+body[data-client=mobile].glass-mobile .glass-node-active>.icon{color:var(--glass-mint)}
+body[data-client=mobile].glass-mobile .glass-node-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;flex-wrap:wrap}
+body[data-client=mobile].glass-mobile .glass-node-controls button.ghost{min-height:34px;padding:5px 8px;font-size:11px;display:inline-flex;align-items:center;gap:5px}
+body[data-client=mobile].glass-mobile .glass-node-controls button.ghost .icon{width:13px;height:13px}
+body[data-client=mobile].glass-mobile .glass-node-options{font-size:11px;color:#aebdcb}
+body[data-client=mobile].glass-mobile .glass-node-options summary{cursor:pointer;padding:2px 0}
+body[data-client=mobile].glass-mobile .glass-node-options .checkbox{display:flex;gap:6px;align-items:center;padding:5px 0}
+body[data-client=mobile].glass-mobile .glass-node-row{display:flex;align-items:center;min-width:0;padding-right:4px}
+body[data-client=mobile].glass-mobile .glass-node-row.selected{border-color:#7cf4bb79;background:linear-gradient(120deg,#5eddaf2f,#253645a8 62%,#83d8c526);box-shadow:inset 0 0 16px #75ffc720,0 0 8px #64ffbe23}
+body[data-client=mobile].glass-mobile .glass-node-open,body[data-client=mobile].glass-mobile .glass-domain-open{display:flex;flex:1 1 0;align-items:center;min-width:0;min-height:49px;padding:7px 8px;gap:8px;text-align:left;background:transparent;color:#eef6fa;border:0;border-radius:10px}
+body[data-client=mobile].glass-mobile .glass-node-open{min-height:55px}
+body[data-client=mobile].glass-mobile .glass-node-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+body[data-client=mobile].glass-mobile .glass-node-open>.icon:last-child{width:14px;height:14px;color:#c3cfda}
+body[data-client=mobile].glass-mobile .glass-flag{width:28px;height:20px;border-radius:6px;flex:none;box-shadow:0 1px 5px #0107096b}
+body[data-client=mobile].glass-mobile :is(.glass-node-favorite,.glass-domain-menu-button,.glass-domain-remove){display:grid;place-items:center;flex:none;border:0;border-radius:10px;min-width:36px;width:36px;height:37px;padding:6px;background:transparent;color:#afbfcb}
+body[data-client=mobile].glass-mobile .glass-node-favorite[aria-pressed=true] .icon{color:var(--glass-mint);fill:currentColor;filter:drop-shadow(0 0 4px #62f5b25c)}
+body[data-client=mobile].glass-mobile .glass-domain-group{position:relative}
+body[data-client=mobile].glass-mobile .glass-domain-group:has(.glass-domain-menu){z-index:2}
+body[data-client=mobile].glass-mobile .glass-domain-head{display:flex;align-items:center;min-width:0;padding-right:3px}
+body[data-client=mobile].glass-mobile .glass-domain-open strong{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+body[data-client=mobile].glass-mobile .glass-domain-open .icon,body[data-client=mobile].glass-mobile .glass-domain-menu-button .icon{width:16px;height:16px}
+body[data-client=mobile].glass-mobile .glass-domain-open .muted{font-size:12px}
+body[data-client=mobile].glass-mobile .glass-domain-entries{padding:0 8px 4px}
+body[data-client=mobile].glass-mobile .glass-domain-entry{display:flex;align-items:center;gap:8px;border-top:1px solid #d9e8ff18;min-height:41px;padding:3px 0 3px 5px;font-size:13px}
+body[data-client=mobile].glass-mobile .glass-domain-entry span{flex:1;min-width:0;overflow-wrap:anywhere}
+body[data-client=mobile].glass-mobile .glass-domain-entry .icon{width:16px;height:16px;color:#b3cae0}
+body[data-client=mobile].glass-mobile .glass-domain-remove{width:30px;min-width:30px;height:32px}
+body[data-client=mobile].glass-mobile .glass-domain-menu{position:absolute;right:7px;top:36px;background:#263440fa;padding:3px;box-shadow:0 10px 25px #04080dcf;z-index:2}
+body[data-client=mobile].glass-mobile .glass-domain-menu button{display:inline-flex;align-items:center;gap:7px;min-height:38px}
+body[data-client=mobile].glass-mobile .glass-domain-menu .icon{width:15px;height:15px}
+body[data-client=mobile].glass-mobile .glass-empty{text-align:center;padding:11px 4px;font-size:12px;margin:0}
+body[data-client=mobile].glass-mobile #glass-domain-dock{order:2;width:100%;max-width:580px;flex:none;margin:0 auto;padding:3px 12px 11px}
+body[data-client=mobile].glass-mobile #glass-domain-dock button{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px}
+body[data-client=mobile].glass-mobile button.primary{background:linear-gradient(180deg,#8bffd9,#55e6ae 70%,#50dfa4);border:1px solid #7ef5c5;box-shadow:inset 0 1px #f4fffb66,0 0 15px #65ffb329;color:#08251d}
+body[data-client=mobile].glass-mobile button.ghost{background:linear-gradient(135deg,#a6ccef19,#abaff714),#26333b73;border-color:#b5c8e133;color:#edf5fa}
+body[data-client=mobile].glass-mobile .sidebar{order:3;background:transparent}
+body[data-client=mobile].glass-mobile .sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:var(--glass-nav-height);padding:2px 5px var(--glass-nav-bottom);border-color:#9db9ca2a;background:linear-gradient(130deg,#283742be,#182027e8 66%,#26283ab7);backdrop-filter:blur(18px)}
+body[data-client=mobile].glass-mobile .sidebar nav button,body[data-client=mobile].glass-mobile .sidebar nav button.chosen{min-height:47px;font-size:11px;gap:4px;background:transparent}
+body[data-client=mobile].glass-mobile .sidebar nav button.chosen .icon{filter:drop-shadow(0 0 4px #64f9bc51)}
+body[data-client=mobile].glass-mobile .sidebar nav button span{font-size:11px}
+body[data-client=mobile].glass-mobile dialog.mobile-sheet,body[data-client=mobile].glass-mobile #confirm{background:linear-gradient(145deg,#a5c2d422,#a7a5e513),#243039f5;border-color:#c1d9ee5c;box-shadow:0 -12px 34px #05090c8c}
+body[data-client=mobile].glass-mobile dialog.mobile-sheet::backdrop{background:#0b121624;backdrop-filter:none}
+body[data-client=mobile].glass-mobile .glass-vpn-sheet{bottom:var(--glass-nav-height);padding-bottom:12px}
+body[data-client=mobile].glass-mobile .glass-sheet-node{display:flex;align-items:center;gap:9px;min-width:0}
+body[data-client=mobile].glass-mobile .glass-sheet-node h2{font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+body[data-client=mobile].glass-mobile .glass-node-actions{flex-wrap:nowrap}
+body[data-client=mobile].glass-mobile .glass-node-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;flex:1 1 0}
+body[data-client=mobile].glass-mobile .glass-node-actions button .icon{width:16px;height:16px}
+body[data-client=mobile].glass-mobile .more-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;border:1px solid var(--glass-line);border-radius:14px;background:var(--glass-soft)}
+body[data-client=mobile].glass-mobile .more-grid button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;min-height:44px;border:0;border-radius:0;padding:8px 11px;background:transparent;color:#edf4f8}
+body[data-client=mobile].glass-mobile .more-grid button+button{border-top:1px solid #d5ebff18}
+body[data-client=mobile].glass-mobile .more-grid button span{flex:1;min-width:0;overflow-wrap:anywhere}
+body[data-client=mobile].glass-mobile .more-grid button .icon{width:20px;height:20px;color:var(--glass-mint)}
+body[data-client=mobile].glass-mobile .more-grid button .row-chevron{width:13px;height:13px;color:#b1bfca}
+body[data-client=mobile].glass-mobile .notice{pointer-events:none;background:#21382df5;border-color:#6be4aa72;bottom:calc(var(--glass-nav-height) + 10px);z-index:35}
+body[data-client=mobile].glass-mobile #app[data-page=domains] .notice{bottom:calc(var(--glass-nav-height) + 68px)}
+/* Place the larger PIN keypad lower, leaving the dots and heading in view. */
+body[data-client=mobile].glass-mobile .login{background:transparent;align-items:start;justify-items:center;padding:clamp(29px,6.6dvh,57px) 15px calc(13px + env(safe-area-inset-bottom))}
+body[data-client=mobile].glass-mobile .login-card{display:block;max-width:350px;padding:0 8px;min-width:0}
+body[data-client=mobile].glass-mobile .login-card>.logo{width:62px;height:62px;padding:0;margin:0 auto 13px;border:1px solid #c1e3ff28;background:var(--glass-surface);box-shadow:0 0 15px #6de8b137,inset 0 0 10px #6de8b112;border-radius:19px}
+body[data-client=mobile].glass-mobile .login-card>.logo .brand-icon{width:26px;height:26px;color:var(--glass-mint);filter:drop-shadow(0 0 5px #63f4bc4d)}
+body[data-client=mobile].glass-mobile .login-card .login-title{font-size:24px;line-height:1.2;letter-spacing:-.4px;margin:0 0 13px}
+body[data-client=mobile].glass-mobile .pin-heading h2{font-size:16px;font-weight:540;color:#c2cdd8;line-height:1.3;margin:3px 0}
+body[data-client=mobile].glass-mobile .pin-dots{gap:13px;margin:5px 0}
+body[data-client=mobile].glass-mobile .pin-dot{width:11px;height:11px;border-color:#a3c6b7}
+body[data-client=mobile].glass-mobile .pin-dot.filled{background:var(--glass-mint);border-color:var(--glass-mint);box-shadow:0 0 10px #70f4b95d}
+body[data-client=mobile].glass-mobile .pin-keypad{width:min(286px,100%);margin:clamp(36px,8.6dvh,72px) auto 0;padding:0;row-gap:10px;column-gap:9px}
+body[data-client=mobile].glass-mobile .pin-key{width:clamp(58px,18vw,70px);height:clamp(58px,18vw,70px);min-height:0;font-size:28px;font-weight:540;background:#a7d2ef15;border:1px solid #c4e7ef22;color:#eef6fa}
+body[data-client=mobile].glass-mobile .pin-key.key-function{background:#a7d2ef15;border-color:#c4e7ef22;color:#d1e2e8}
+body[data-client=mobile].glass-mobile .pin-key.key-function .icon{height:21px;width:21px}
+body[data-client=mobile].glass-mobile .pin-key.face-key{color:var(--glass-mint)}
+body[data-client=mobile].glass-mobile .pin-key:active:not(:disabled){background:#65dbac2b}
+body[data-client=mobile].glass-mobile .pin-hint{margin:7px 0 0;line-height:1.25;min-height:15px}
+body[data-client=mobile].glass-mobile #login-error{margin:3px 0 0}
+@media(max-height:700px){
+ body[data-client=mobile].glass-mobile .login{padding-top:clamp(15px,4dvh,29px)}
+ body[data-client=mobile].glass-mobile .login-card>.logo{width:50px;height:50px;margin-bottom:9px}
+ body[data-client=mobile].glass-mobile .pin-keypad{margin-top:clamp(20px,5.5dvh,39px);row-gap:7px}
+ body[data-client=mobile].glass-mobile .pin-key{width:clamp(53px,15.5vw,63px);height:clamp(53px,15.5vw,63px);font-size:25px}
+}
+@media(max-width:350px){
+ body[data-client=mobile].glass-mobile .mobile-header{padding-left:9px;padding-right:9px;gap:4px}
+ body[data-client=mobile].glass-mobile #app[data-page=overview] #title{font-size:17px}
+ body[data-client=mobile].glass-mobile .mobile-header #connected{font-size:10px}
+ body[data-client=mobile].glass-mobile .glass-node-controls button.ghost{padding:5px 6px}
+ body[data-client=mobile].glass-mobile .glass-vpn-line{gap:5px;padding-inline:7px}
+}
